@@ -24,58 +24,9 @@ Implemented in this step:
 - A responsive login screen and signed-in permission viewer
 - Automated endpoint and middleware tests
 
-> The Appendix A accounts and passwords are learning/demo credentials. They must be changed before production use.
-
 ---
 
-## 1. How to apply Step 02
-
-### Option A — Start from the full Step 02 folder
-
-Copy the complete `nandana-erp-step-02` folder, then run the commands in section 3.
-
-### Option B — Add Step 02 over your Step 01 project
-
-Add these new files:
-
-```text
-lib/http-error.js
-middleware/auth.js
-routes/auth.js
-scripts/check-step02.js
-test/auth.test.js
-```
-
-Replace these Step 01 files:
-
-```text
-db.js
-server.js
-package.json
-package-lock.json
-public/index.html
-public/styles.css
-public/app.js
-README.md
-```
-
-Keep these existing files unchanged:
-
-```text
-database/schema.sql
-lib/password.js
-scripts/check-step01.js
-test/step01.test.js
-.gitignore
-```
-
-There is **no database migration in Step 02**. Step 01 already created `users`, `roles`, `permissions`, `role_permissions`, `sessions` and `audit_logs`.
-
-Keep your existing `data/nandana.db` when upgrading. Do not copy a generated database from another environment over it.
-
----
-
-## 2. Current source tree
+## 1. Current source tree
 
 ```text
 nandana-erp-step-02/
@@ -108,7 +59,7 @@ nandana-erp-step-02/
 
 ---
 
-## 3. Install and run
+## 2. Install and run
 
 Requirements: Node.js 20 or later.
 
@@ -139,7 +90,7 @@ The signed-in screen displays the permissions returned by the server. Try differ
 
 ---
 
-## 4. Authentication request flow
+## 3. Authentication request flow
 
 ### Login
 
@@ -198,7 +149,7 @@ The raw cookie value is never stored in SQLite, and JavaScript cannot read it be
 
 ---
 
-## 5. API reference for this step
+## 4. API reference for this step
 
 ### `POST /api/login`
 
@@ -248,7 +199,7 @@ Requires a valid session. Returns `204 No Content` after removing the server ses
 
 ---
 
-## 6. How later routes use the middleware
+## 5. How later routes use the middleware
 
 ### Any signed-in user
 
@@ -308,7 +259,7 @@ If the IDs match, it throws HTTP 403 with `SEPARATION_OF_DUTIES`. This will prot
 
 ---
 
-## 7. Security decisions
+## 6. Security decisions
 
 ### Cookie options
 
@@ -350,7 +301,7 @@ A future internet-facing deployment should use persistent/distributed rate limit
 
 ---
 
-## 8. Test coverage
+## 7. Test coverage
 
 Run:
 
@@ -377,7 +328,7 @@ Step 02 tests verify:
 
 ---
 
-## 9. Step 02 acceptance checklist
+## 8. Step 02 acceptance checklist
 
 - [ ] Keep a backup of your Step 01 `data/nandana.db`.
 - [ ] Add/replace the files listed in section 1.
@@ -395,7 +346,7 @@ Do not proceed if any automated test fails. Save the full terminal output so the
 
 ---
 
-## 10. Next development step
+## 9. Next development step
 
 **Step 03 — Application shell and master data**
 
