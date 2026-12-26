@@ -3,26 +3,61 @@
 const path = require('node:path');
 const express = require('express');
 const { databaseStatus, nowColombo, closeDatabase } = require('./db');
+const { authRouter } = require('./routes/auth');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
 
 app.disable('x-powered-by');
+app.set('trust proxy', false);
+
+app.use((request, response, next) => {
+  response.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'Cross-Origin-Opener-Policy': 'same-origin',
+    'Content-Security-Policy': [
+      "default-src 'self'",
+      "img-src 'self' data:",
+      "style-src 'self'",
+      "script-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "frame-ancestors 'none'",
+      "form-action 'self'",
+    ].join('; '),
+  });
+  if (request.path.startsWith('/api/')) {
+    response.set('Cache-Control', 'no-store');
+  }
+  next();
+});
+
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: false }));
 
+// Operational endpoint: intentionally returns no credentials or filesystem path.
 app.get('/api/health', (_request, response) => {
+  const database = databaseStatus();
   response.json({
     ok: true,
     service: 'NANDANA STORES ERP API',
-    version: '0.1.0',
+    version: '0.2.0',
     time: nowColombo(),
     timezone: 'Asia/Colombo',
-    database: databaseStatus(),
+    database: {
+      journalMode: database.journalMode,
+      foreignKeys: database.foreignKeys,
+      userVersion: database.userVersion,
+      tableCount: database.tableCount,
+    },
     uptimeSeconds: Math.floor(process.uptime()),
   });
 });
+
+app.use('/api', authRouter);
 
 // The browser application is served by the same process as the API. This keeps
 // LAN deployment simple: all shop terminals use one address and one port.
@@ -36,10 +71,14 @@ app.use('/api', (request, response) => {
 });
 
 app.use((error, request, response, _next) => {
-  console.error(`[${nowColombo()}]`, error);
-  response.status(error.status || 500).json({
-    error: error.code || 'INTERNAL_ERROR',
-    message: error.status && error.status < 500
+  const status = Number(error.status) || 500;
+  if (status >= 500) {
+    console.error(`[${nowColombo()}]`, error);
+  }
+
+  response.status(status).json({
+    error: error.code || (status === 400 ? 'INVALID_REQUEST' : 'INTERNAL_ERROR'),
+    message: status < 500
       ? error.message
       : 'The server could not complete the request.',
     path: request.originalUrl,
@@ -53,7 +92,7 @@ function startServer() {
 
   server = app.listen(PORT, HOST, () => {
     console.log('');
-    console.log('NANDANA STORES ERP — Step 01');
+    console.log('NANDANA STORES ERP — Step 02');
     console.log(`Server:   http://localhost:${PORT}`);
     console.log(`LAN bind: http://${HOST}:${PORT}`);
     console.log(`Database: ${databaseStatus().path}`);

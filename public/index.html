@@ -4,74 +4,183 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123b2d">
-  <title>NANDANA STORES ERP</title>
+  <title>NANDANA STORES ERP · Sign in</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-mark" aria-hidden="true">NS</div>
-    <div>
-      <p class="eyebrow">NANDANA STORES</p>
-      <h1>ERP System</h1>
-    </div>
-    <span class="step-badge">STEP 01</span>
+    <a class="brand" href="/" aria-label="NANDANA STORES ERP home">
+      <span class="brand-mark" aria-hidden="true">NS</span>
+      <span>
+        <span class="eyebrow">NANDANA STORES</span>
+        <strong>ERP System</strong>
+      </span>
+    </a>
+    <span class="step-badge">STEP 02</span>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">FOUNDATION CHECK</p>
-      <h2>Project structure and database are ready.</h2>
-      <p>
-        This first screen confirms that Express can serve the browser application
-        and connect to the local SQLite database. Authentication is added in Step 02.
-      </p>
+    <section id="loading-view" class="loading-view" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Checking your session…</p>
     </section>
 
-    <section class="status-card" aria-labelledby="status-title">
-      <div class="status-heading">
-        <div>
-          <p class="eyebrow">LIVE SYSTEM STATUS</p>
-          <h2 id="status-title">Startup checks</h2>
+    <section id="login-view" class="login-layout" hidden>
+      <div class="intro-panel">
+        <p class="eyebrow">OFFLINE · SECURE · LOCAL</p>
+        <h1>Welcome back to the shop.</h1>
+        <p class="intro-copy">
+          Sign in with your staff account. Access to items, purchasing, sales and
+          administration is controlled by your assigned role.
+        </p>
+
+        <div class="security-note">
+          <span class="security-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>Local-first security</strong>
+            <p>Passwords are scrypt-hashed and sessions stay on this server.</p>
+          </div>
         </div>
-        <span id="status-pill" class="status-pill pending">Checking…</span>
       </div>
 
-      <dl class="status-grid">
-        <div>
-          <dt>API service</dt>
-          <dd id="api-value">—</dd>
-        </div>
-        <div>
-          <dt>Database</dt>
-          <dd id="database-value">—</dd>
-        </div>
-        <div>
-          <dt>Schema</dt>
-          <dd id="schema-value">—</dd>
-        </div>
-        <div>
-          <dt>Local time</dt>
-          <dd id="time-value">—</dd>
-        </div>
-      </dl>
+      <div class="login-column">
+        <form id="login-form" class="login-card" novalidate>
+          <div>
+            <p class="eyebrow">STAFF ACCESS</p>
+            <h2>Sign in</h2>
+            <p class="muted">Enter the username and password given by the owner.</p>
+          </div>
 
-      <p id="error-message" class="error-message" hidden></p>
-      <button id="retry-button" type="button">Run check again</button>
+          <div id="login-error" class="alert error" role="alert" hidden></div>
+
+          <label>
+            <span>Username</span>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              maxlength="64"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+            >
+          </label>
+
+          <label>
+            <span>Password</span>
+            <span class="password-field">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                maxlength="256"
+                required
+              >
+              <button id="toggle-password" class="text-button" type="button" aria-label="Show password">Show</button>
+            </span>
+          </label>
+
+          <button id="login-button" class="primary-button" type="submit">
+            <span>Sign in securely</span>
+          </button>
+        </form>
+
+        <details class="demo-card">
+          <summary>Learning accounts from Appendix A</summary>
+          <p>For development only. Select an account to fill the form.</p>
+          <div class="account-list">
+            <button class="account-option" type="button" data-username="superadmin" data-password="super@123">
+              <strong>Owner</strong><span>superadmin · SUPER ADMIN</span>
+            </button>
+            <button class="account-option" type="button" data-username="admin" data-password="admin@123">
+              <strong>Manager</strong><span>admin · price-authorized</span>
+            </button>
+            <button class="account-option" type="button" data-username="admin2" data-password="admin2@123">
+              <strong>Second approver</strong><span>admin2 · no price rights</span>
+            </button>
+            <button class="account-option" type="button" data-username="sales" data-password="sales@123">
+              <strong>Cashier</strong><span>sales · SALES USER</span>
+            </button>
+            <button class="account-option" type="button" data-username="store" data-password="store@123">
+              <strong>Store keeper</strong><span>store · PROCUREMENT</span>
+            </button>
+          </div>
+        </details>
+      </div>
     </section>
 
-    <section class="next-card">
-      <p class="eyebrow">NEXT DEVELOPMENT STEP</p>
-      <h2>Authentication and role-based access control</h2>
-      <p>
-        Step 02 will add login/logout, secure database sessions, permission
-        middleware and the four ERP roles.
-      </p>
+    <section id="app-view" class="app-view" hidden>
+      <div class="app-heading">
+        <div>
+          <p id="business-name" class="eyebrow">NANDANA STORES</p>
+          <h1>Access control is working.</h1>
+          <p class="muted">This Step 02 screen shows exactly what the API granted to your signed-in account.</p>
+        </div>
+        <button id="logout-button" class="secondary-button" type="button">Sign out</button>
+      </div>
+
+      <div id="app-error" class="alert error" role="alert" hidden></div>
+
+      <div class="app-grid">
+        <article class="profile-card">
+          <div class="avatar" id="user-initials" aria-hidden="true">—</div>
+          <div>
+            <p class="eyebrow">SIGNED IN AS</p>
+            <h2 id="user-full-name">—</h2>
+            <p id="user-identity" class="muted">—</p>
+          </div>
+          <span id="role-badge" class="role-badge">—</span>
+
+          <dl class="session-list">
+            <div><dt>Session expires</dt><dd id="session-expiry">—</dd></div>
+            <div><dt>Price changes</dt><dd id="price-rights">—</dd></div>
+            <div><dt>Unread notifications</dt><dd id="notification-count">0</dd></div>
+          </dl>
+        </article>
+
+        <article class="permission-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">SERVER-GRANTED RIGHTS</p>
+              <h2>Permissions</h2>
+            </div>
+            <span id="permission-count" class="count-badge">0</span>
+          </div>
+          <ul id="permission-list" class="permission-list"></ul>
+        </article>
+      </div>
+
+      <div class="control-grid">
+        <article>
+          <span class="control-number">01</span>
+          <h3>HttpOnly session</h3>
+          <p>JavaScript cannot read the random session cookie. SQLite stores only its SHA-256 digest.</p>
+        </article>
+        <article>
+          <span class="control-number">02</span>
+          <h3>Role permissions</h3>
+          <p>Every protected route will check the permission list loaded from the database.</p>
+        </article>
+        <article>
+          <span class="control-number">03</span>
+          <h3>Audited access</h3>
+          <p>Successful logins, failed attempts and logouts are appended to the immutable audit log.</p>
+        </article>
+      </div>
+
+      <section class="next-step-card">
+        <div>
+          <p class="eyebrow">NEXT · STEP 03</p>
+          <h2>Application shell and master data</h2>
+        </div>
+        <p>Categories, suppliers, customers and item management will use these session and permission controls.</p>
+      </section>
     </section>
   </main>
 
-  <footer>
-    Offline-first · Node.js · Express · SQLite · Asia/Colombo
-  </footer>
+  <footer>Offline-first · Node.js · Express · SQLite · Asia/Colombo</footer>
 </body>
 </html>

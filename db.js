@@ -141,7 +141,7 @@ const INITIAL_SETTINGS = Object.freeze({
   session_hours: '12',
 });
 
-function nowColombo() {
+function nowColombo(date = new Date()) {
   const formatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Colombo',
     year: 'numeric',
@@ -154,7 +154,7 @@ function nowColombo() {
   });
 
   const parts = Object.fromEntries(
-    formatter.formatToParts(new Date())
+    formatter.formatToParts(date)
       .filter((part) => part.type !== 'literal')
       .map((part) => [part.type, part.value]),
   );
