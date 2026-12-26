@@ -216,18 +216,22 @@ function requireAnyPermission(...permissionCodes) {
   };
 }
 
+function hasPriceRights(user) {
+  if (!user) return false;
+  const isSuperAdmin = user.role.code === 'SUPER_ADMIN';
+  const isAuthorizedAdmin = user.role.code === 'ADMIN'
+    && user.canEditPrices
+    && user.permissions.includes('items.prices');
+  return isSuperAdmin || isAuthorizedAdmin;
+}
+
 /** Additional account-level guard required by BR-05. */
 function requirePriceRights(request, _response, next) {
   if (!request.user) {
     return next(httpError(401, 'AUTH_REQUIRED', 'Please sign in to continue.'));
   }
 
-  const isSuperAdmin = request.user.role.code === 'SUPER_ADMIN';
-  const isAuthorizedAdmin = request.user.role.code === 'ADMIN'
-    && request.user.canEditPrices
-    && request.user.permissions.includes('items.prices');
-
-  if (!isSuperAdmin && !isAuthorizedAdmin) {
+  if (!hasPriceRights(request.user)) {
     return next(httpError(
       403,
       'PRICE_RIGHTS_REQUIRED',
@@ -268,6 +272,7 @@ module.exports = {
   requireAuth,
   requirePermission,
   requireAnyPermission,
+  hasPriceRights,
   requirePriceRights,
   assertSeparationOfDuties,
   clientIp,

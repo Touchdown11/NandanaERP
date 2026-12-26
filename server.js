@@ -4,6 +4,8 @@ const path = require('node:path');
 const express = require('express');
 const { databaseStatus, nowColombo, closeDatabase } = require('./db');
 const { authRouter } = require('./routes/auth');
+const { itemsRouter } = require('./routes/items');
+const { partiesRouter } = require('./routes/parties');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -44,7 +46,7 @@ app.get('/api/health', (_request, response) => {
   response.json({
     ok: true,
     service: 'NANDANA STORES ERP API',
-    version: '0.2.0',
+    version: '0.3.0',
     time: nowColombo(),
     timezone: 'Asia/Colombo',
     database: {
@@ -58,6 +60,8 @@ app.get('/api/health', (_request, response) => {
 });
 
 app.use('/api', authRouter);
+app.use('/api', itemsRouter);
+app.use('/api', partiesRouter);
 
 // The browser application is served by the same process as the API. This keeps
 // LAN deployment simple: all shop terminals use one address and one port.
@@ -92,7 +96,7 @@ function startServer() {
 
   server = app.listen(PORT, HOST, () => {
     console.log('');
-    console.log('NANDANA STORES ERP — Step 02');
+    console.log('NANDANA STORES ERP — Step 03');
     console.log(`Server:   http://localhost:${PORT}`);
     console.log(`LAN bind: http://${HOST}:${PORT}`);
     console.log(`Database: ${databaseStatus().path}`);

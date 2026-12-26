@@ -1,6 +1,6 @@
 {
   "name": "nandana-stores-erp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Offline grocery retail and inventory management system for NANDANA STORES",
   "main": "server.js",
@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node scripts/check-step02.js",
+    "check": "node scripts/check-step03.js",
     "test": "node --test"
   },
   "dependencies": {

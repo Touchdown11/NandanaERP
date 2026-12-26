@@ -4,183 +4,223 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123b2d">
-  <title>NANDANA STORES ERP · Sign in</title>
+  <title>NANDANA STORES ERP</title>
   <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="/" aria-label="NANDANA STORES ERP home">
       <span class="brand-mark" aria-hidden="true">NS</span>
-      <span>
-        <span class="eyebrow">NANDANA STORES</span>
-        <strong>ERP System</strong>
-      </span>
+      <span><small>NANDANA STORES</small><strong>ERP System</strong></span>
     </a>
-    <span class="step-badge">STEP 02</span>
+    <div class="live-clock" aria-label="Current Sri Lanka time" aria-live="off">
+      <span id="live-date">—</span>
+      <strong id="live-time">—</strong>
+      <small>Asia/Colombo · auto-updating</small>
+    </div>
+    <span class="step-badge">STEP 03</span>
   </header>
 
-  <main>
-    <section id="loading-view" class="loading-view" aria-live="polite">
-      <span class="spinner" aria-hidden="true"></span>
-      <p>Checking your session…</p>
-    </section>
+  <main id="loading-view" class="loading-view">
+    <span class="spinner" aria-hidden="true"></span>
+    <p>Checking your session…</p>
+  </main>
 
-    <section id="login-view" class="login-layout" hidden>
-      <div class="intro-panel">
-        <p class="eyebrow">OFFLINE · SECURE · LOCAL</p>
-        <h1>Welcome back to the shop.</h1>
-        <p class="intro-copy">
-          Sign in with your staff account. Access to items, purchasing, sales and
-          administration is controlled by your assigned role.
-        </p>
-
-        <div class="security-note">
-          <span class="security-icon" aria-hidden="true">✓</span>
-          <div>
-            <strong>Local-first security</strong>
-            <p>Passwords are scrypt-hashed and sessions stay on this server.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="login-column">
-        <form id="login-form" class="login-card" novalidate>
-          <div>
-            <p class="eyebrow">STAFF ACCESS</p>
-            <h2>Sign in</h2>
-            <p class="muted">Enter the username and password given by the owner.</p>
-          </div>
-
-          <div id="login-error" class="alert error" role="alert" hidden></div>
-
-          <label>
-            <span>Username</span>
-            <input
-              id="username"
-              name="username"
-              type="text"
-              autocomplete="username"
-              maxlength="64"
-              autocapitalize="none"
-              spellcheck="false"
-              required
-            >
-          </label>
-
-          <label>
-            <span>Password</span>
-            <span class="password-field">
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autocomplete="current-password"
-                maxlength="256"
-                required
-              >
-              <button id="toggle-password" class="text-button" type="button" aria-label="Show password">Show</button>
-            </span>
-          </label>
-
-          <button id="login-button" class="primary-button" type="submit">
-            <span>Sign in securely</span>
-          </button>
-        </form>
-
-        <details class="demo-card">
-          <summary>Learning accounts from Appendix A</summary>
-          <p>For development only. Select an account to fill the form.</p>
-          <div class="account-list">
-            <button class="account-option" type="button" data-username="superadmin" data-password="super@123">
-              <strong>Owner</strong><span>superadmin · SUPER ADMIN</span>
-            </button>
-            <button class="account-option" type="button" data-username="admin" data-password="admin@123">
-              <strong>Manager</strong><span>admin · price-authorized</span>
-            </button>
-            <button class="account-option" type="button" data-username="admin2" data-password="admin2@123">
-              <strong>Second approver</strong><span>admin2 · no price rights</span>
-            </button>
-            <button class="account-option" type="button" data-username="sales" data-password="sales@123">
-              <strong>Cashier</strong><span>sales · SALES USER</span>
-            </button>
-            <button class="account-option" type="button" data-username="store" data-password="store@123">
-              <strong>Store keeper</strong><span>store · PROCUREMENT</span>
-            </button>
-          </div>
-        </details>
+  <main id="login-view" class="login-view" hidden>
+    <section class="login-intro">
+      <p class="eyebrow">OFFLINE RETAIL CONTROL</p>
+      <h1>Everything the shop needs. Nothing it doesn’t.</h1>
+      <p>Sign in to manage item records, suppliers and registered bulk customers on the shop’s own network.</p>
+      <div class="feature-row">
+        <span>Local database</span><span>Role permissions</span><span>Immutable audit</span>
       </div>
     </section>
 
-    <section id="app-view" class="app-view" hidden>
-      <div class="app-heading">
-        <div>
-          <p id="business-name" class="eyebrow">NANDANA STORES</p>
-          <h1>Access control is working.</h1>
-          <p class="muted">This Step 02 screen shows exactly what the API granted to your signed-in account.</p>
+    <section class="login-column">
+      <form id="login-form" class="card login-card" novalidate>
+        <div><p class="eyebrow">STAFF ACCESS</p><h2>Sign in</h2></div>
+        <div id="login-error" class="alert error" role="alert" hidden></div>
+        <label>Username<input id="username" autocomplete="username" maxlength="64" required></label>
+        <label>Password
+          <span class="password-field">
+            <input id="password" type="password" autocomplete="current-password" maxlength="256" required>
+            <button id="toggle-password" class="text-button" type="button">Show</button>
+          </span>
+        </label>
+        <button id="login-button" class="button primary" type="submit">Sign in securely</button>
+      </form>
+      <details class="card demo-accounts">
+        <summary>Development accounts</summary>
+        <div class="demo-grid">
+          <button type="button" data-login="superadmin|super@123"><strong>Owner</strong><span>superadmin</span></button>
+          <button type="button" data-login="admin|admin@123"><strong>Manager</strong><span>admin</span></button>
+          <button type="button" data-login="admin2|admin2@123"><strong>Approver</strong><span>admin2</span></button>
+          <button type="button" data-login="sales|sales@123"><strong>Cashier</strong><span>sales</span></button>
+          <button type="button" data-login="store|store@123"><strong>Store</strong><span>store</span></button>
         </div>
-        <button id="logout-button" class="secondary-button" type="button">Sign out</button>
-      </div>
-
-      <div id="app-error" class="alert error" role="alert" hidden></div>
-
-      <div class="app-grid">
-        <article class="profile-card">
-          <div class="avatar" id="user-initials" aria-hidden="true">—</div>
-          <div>
-            <p class="eyebrow">SIGNED IN AS</p>
-            <h2 id="user-full-name">—</h2>
-            <p id="user-identity" class="muted">—</p>
-          </div>
-          <span id="role-badge" class="role-badge">—</span>
-
-          <dl class="session-list">
-            <div><dt>Session expires</dt><dd id="session-expiry">—</dd></div>
-            <div><dt>Price changes</dt><dd id="price-rights">—</dd></div>
-            <div><dt>Unread notifications</dt><dd id="notification-count">0</dd></div>
-          </dl>
-        </article>
-
-        <article class="permission-card">
-          <div class="card-heading">
-            <div>
-              <p class="eyebrow">SERVER-GRANTED RIGHTS</p>
-              <h2>Permissions</h2>
-            </div>
-            <span id="permission-count" class="count-badge">0</span>
-          </div>
-          <ul id="permission-list" class="permission-list"></ul>
-        </article>
-      </div>
-
-      <div class="control-grid">
-        <article>
-          <span class="control-number">01</span>
-          <h3>HttpOnly session</h3>
-          <p>JavaScript cannot read the random session cookie. SQLite stores only its SHA-256 digest.</p>
-        </article>
-        <article>
-          <span class="control-number">02</span>
-          <h3>Role permissions</h3>
-          <p>Every protected route will check the permission list loaded from the database.</p>
-        </article>
-        <article>
-          <span class="control-number">03</span>
-          <h3>Audited access</h3>
-          <p>Successful logins, failed attempts and logouts are appended to the immutable audit log.</p>
-        </article>
-      </div>
-
-      <section class="next-step-card">
-        <div>
-          <p class="eyebrow">NEXT · STEP 03</p>
-          <h2>Application shell and master data</h2>
-        </div>
-        <p>Categories, suppliers, customers and item management will use these session and permission controls.</p>
-      </section>
+      </details>
     </section>
   </main>
 
-  <footer>Offline-first · Node.js · Express · SQLite · Asia/Colombo</footer>
+  <div id="app-view" class="app-layout" hidden>
+    <aside class="sidebar">
+      <div class="user-panel">
+        <span id="user-avatar" class="avatar">—</span>
+        <div><strong id="user-name">—</strong><small id="user-role">—</small></div>
+      </div>
+      <nav id="main-navigation" aria-label="Main navigation">
+        <button class="nav-button active" type="button" data-page="overview"><span aria-hidden="true">⌂</span><b>Overview</b></button>
+        <button class="nav-button" type="button" data-page="items" data-permission="items.view"><span aria-hidden="true">▦</span><b>Items</b></button>
+        <button class="nav-button" type="button" data-page="suppliers" data-permission="suppliers.manage"><span aria-hidden="true">▤</span><b>Suppliers</b></button>
+        <button class="nav-button" type="button" data-page="customers" data-permission="customers.manage"><span aria-hidden="true">◎</span><b>Customers</b></button>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="connection-status" class="connection-dot">Online on LAN</span>
+        <button id="logout-button" class="button ghost" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div id="workspace-alert" class="alert error" role="alert" hidden></div>
+
+      <section id="page-overview" class="page active-page">
+        <header class="page-heading hero-heading">
+          <div><p class="eyebrow">STEP 03 · MASTER DATA</p><h1 id="welcome-heading">Good day.</h1><p>Maintain the records that purchasing, stock and sales will use.</p></div>
+          <div class="date-tile"><small>BUSINESS DATE</small><strong id="business-date">—</strong></div>
+        </header>
+        <div class="summary-grid">
+          <article class="summary-card" data-summary-permission="items.view"><span class="summary-icon">▦</span><div><small>ACTIVE ITEMS</small><strong id="items-count">—</strong><p>Ready for item search</p></div></article>
+          <article class="summary-card" data-summary-permission="suppliers.manage"><span class="summary-icon">▤</span><div><small>ACTIVE SUPPLIERS</small><strong id="suppliers-count">—</strong><p>Purchasing contacts</p></div></article>
+          <article class="summary-card" data-summary-permission="customers.manage"><span class="summary-icon">◎</span><div><small>BULK CUSTOMERS</small><strong id="customers-count">—</strong><p>Credit and repeat buyers</p></div></article>
+        </div>
+        <div class="overview-grid">
+          <article class="card control-card">
+            <p class="eyebrow">ACCESS PROFILE</p><h2 id="overview-role">—</h2>
+            <p id="overview-permissions">—</p>
+            <div id="permission-chips" class="chip-list"></div>
+          </article>
+          <article class="card next-card">
+            <p class="eyebrow">NEXT · STEP 04</p><h2>Price control and inventory</h2>
+            <p>Audited price changes, stock movement history and two-person stock adjustments.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="page-items" class="page" hidden>
+        <header class="page-heading">
+          <div><p class="eyebrow">ITEM MASTER</p><h1>Items</h1><p>Search by item name, SKU or barcode.</p></div>
+          <div class="heading-actions" data-manage-items>
+            <button id="add-category-button" class="button secondary" type="button">New category</button>
+            <button id="add-item-button" class="button primary" type="button">New item</button>
+          </div>
+        </header>
+        <div class="toolbar card">
+          <label class="search-field"><span class="sr-only">Search items</span><input id="item-search" type="search" placeholder="Search name, SKU or barcode…"></label>
+          <select id="item-category-filter" aria-label="Filter by category"><option value="">All categories</option></select>
+          <span id="item-result-count" class="result-count">—</span>
+        </div>
+        <div class="table-card card">
+          <div class="table-scroll"><table><thead><tr><th>Item</th><th>Code</th><th>Category</th><th class="number">Stock</th><th class="number">Selling price</th><th>Status</th><th class="actions">Action</th></tr></thead><tbody id="items-table-body"></tbody></table></div>
+          <div id="items-empty" class="empty-state" hidden><strong>No items found</strong><p>Add an item or change the search.</p></div>
+        </div>
+      </section>
+
+      <section id="page-suppliers" class="page" hidden>
+        <header class="page-heading"><div><p class="eyebrow">PARTY MASTER</p><h1>Suppliers</h1><p>Purchasing contacts, terms and balances.</p></div><button id="add-supplier-button" class="button primary" type="button">New supplier</button></header>
+        <div class="toolbar card"><input id="supplier-search" type="search" placeholder="Search supplier, code or telephone…"><span id="supplier-result-count" class="result-count">—</span></div>
+        <div class="table-card card"><div class="table-scroll"><table><thead><tr><th>Supplier</th><th>Contact</th><th>Terms</th><th class="number">Outstanding</th><th>Status</th><th class="actions">Action</th></tr></thead><tbody id="suppliers-table-body"></tbody></table></div><div id="suppliers-empty" class="empty-state" hidden><strong>No suppliers found</strong></div></div>
+      </section>
+
+      <section id="page-customers" class="page" hidden>
+        <header class="page-heading"><div><p class="eyebrow">REGISTERED BUYERS</p><h1>Bulk customers</h1><p>Walk-in shoppers do not need customer records.</p></div><button id="add-customer-button" class="button primary" type="button">New customer</button></header>
+        <div class="toolbar card"><input id="customer-search" type="search" placeholder="Search customer, code or telephone…"><span id="customer-result-count" class="result-count">—</span></div>
+        <div class="table-card card"><div class="table-scroll"><table><thead><tr><th>Customer</th><th>Contact</th><th class="number">Credit limit</th><th class="number">Outstanding</th><th>Status</th><th class="actions">Action</th></tr></thead><tbody id="customers-table-body"></tbody></table></div><div id="customers-empty" class="empty-state" hidden><strong>No customers found</strong></div></div>
+      </section>
+    </section>
+  </div>
+
+  <dialog id="item-dialog" class="form-dialog">
+    <form id="item-form" method="dialog">
+      <header><div><p class="eyebrow">ITEM MASTER</p><h2 id="item-dialog-title">New item</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button></header>
+      <div id="item-form-error" class="alert error" hidden></div>
+      <input name="id" type="hidden">
+      <div class="form-grid">
+        <label>SKU *<input name="sku" maxlength="50" required></label>
+        <label>Item name *<input name="name" maxlength="200" required></label>
+        <label>Category<select name="categoryId"></select></label>
+        <label>Sub-category<select name="subCategoryId"></select></label>
+        <label>Brand<input name="brand" maxlength="100"></label>
+        <label>Unit *<select name="unit"><option>pcs</option><option>pack</option><option>bottle</option><option>tin</option><option>box</option><option>kg</option><option>g</option><option>l</option><option>ml</option></select></label>
+        <label>Barcode<input name="barcode" maxlength="100"></label>
+        <label>Alternate barcode<input name="altBarcode" maxlength="100"></label>
+        <label>Preferred supplier<select name="supplierId"></select></label>
+        <label>Reorder level<input name="reorderLevel" type="number" min="0" step="0.001" value="0"></label>
+        <label>Maximum stock<input name="maxStockLevel" type="number" min="0" step="0.001"></label>
+        <label>Tax rate %<input name="taxRate" type="number" min="0" step="0.01" value="0"></label>
+        <label class="full-width">Description<textarea name="description" rows="2" maxlength="2000"></textarea></label>
+      </div>
+      <fieldset id="initial-price-fields" class="price-panel">
+        <legend>Initial price — authorized accounts only</legend>
+        <div class="form-grid">
+          <label>Cost price (LKR)<input name="costPriceLkr" type="number" min="0" step="0.01"></label>
+          <label>Margin type<select name="marginType"><option value="PERCENT">Percentage</option><option value="FIXED">Fixed LKR</option></select></label>
+          <label>Margin value<input name="marginValue" type="number" min="0" step="0.01"></label>
+          <label>Calculated selling price<output id="calculated-price">Rs. 0.00</output></label>
+          <label>Minimum selling price (LKR)<input name="minSellingPriceLkr" type="number" min="0" step="0.01"></label>
+          <label>Reason *<input name="changeReason" maxlength="500" placeholder="Initial price setup"></label>
+        </div>
+      </fieldset>
+      <label class="check-row"><input name="active" type="checkbox" checked> Active and available for use</label>
+      <footer><button class="button secondary" type="button" data-close-dialog>Cancel</button><button class="button primary" type="submit">Save item</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="category-dialog" class="form-dialog small-dialog">
+    <form id="category-form" method="dialog">
+      <header><div><p class="eyebrow">ITEM CLASSIFICATION</p><h2>New category</h2></div><button class="icon-button" type="button" data-close-dialog>×</button></header>
+      <div id="category-form-error" class="alert error" hidden></div>
+      <label>Category name *<input name="name" maxlength="100" required></label>
+      <label>Parent category<select name="parentId"></select></label>
+      <footer><button class="button secondary" type="button" data-close-dialog>Cancel</button><button class="button primary" type="submit">Create category</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="supplier-dialog" class="form-dialog">
+    <form id="supplier-form" method="dialog">
+      <header><div><p class="eyebrow">SUPPLIER MASTER</p><h2 id="supplier-dialog-title">New supplier</h2></div><button class="icon-button" type="button" data-close-dialog>×</button></header>
+      <div id="supplier-form-error" class="alert error" hidden></div><input name="id" type="hidden">
+      <div class="form-grid">
+        <label>Supplier code *<input name="supplierCode" maxlength="50" required></label><label>Name *<input name="name" maxlength="200" required></label>
+        <label>Contact person<input name="contactPerson" maxlength="150"></label><label>Telephone<input name="telephone" maxlength="50"></label>
+        <label>WhatsApp<input name="whatsapp" maxlength="50"></label><label>Email<input name="email" type="email" maxlength="200"></label>
+        <label class="full-width">Address<textarea name="address" rows="2" maxlength="500"></textarea></label>
+        <label>Registration number<input name="regNumber" maxlength="100"></label><label>Payment terms<input name="paymentTerms" maxlength="200" placeholder="30 days"></label>
+        <label>Credit limit (LKR)<input name="creditLimitLkr" type="number" min="0" step="0.01"></label><label>Opening balance (LKR)<input name="openingBalanceLkr" type="number" min="0" step="0.01"></label>
+        <label class="full-width">Notes<textarea name="notes" rows="2" maxlength="2000"></textarea></label>
+      </div>
+      <label class="check-row"><input name="active" type="checkbox" checked> Active supplier</label>
+      <footer><button class="button secondary" type="button" data-close-dialog>Cancel</button><button class="button primary" type="submit">Save supplier</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="customer-dialog" class="form-dialog">
+    <form id="customer-form" method="dialog">
+      <header><div><p class="eyebrow">BULK CUSTOMER</p><h2 id="customer-dialog-title">New customer</h2></div><button class="icon-button" type="button" data-close-dialog>×</button></header>
+      <div id="customer-form-error" class="alert error" hidden></div><input name="id" type="hidden">
+      <div class="form-grid">
+        <label>Customer code *<input name="customerCode" maxlength="50" required></label><label>Name *<input name="name" maxlength="200" required></label>
+        <label>Telephone<input name="telephone" maxlength="50"></label><label>WhatsApp<input name="whatsapp" maxlength="50"></label>
+        <label>Email<input name="email" type="email" maxlength="200"></label><label>Credit limit (LKR)<input name="creditLimitLkr" type="number" min="0" step="0.01"></label>
+        <label>Opening balance (LKR)<input name="openingBalanceLkr" type="number" min="0" step="0.01"></label><label class="check-row inline-check"><input name="isBulk" type="checkbox" checked> Bulk / credit buyer</label>
+        <label class="full-width">Address<textarea name="address" rows="2" maxlength="500"></textarea></label>
+        <label class="full-width">Notes<textarea name="notes" rows="2" maxlength="2000"></textarea></label>
+      </div>
+      <label class="check-row"><input name="active" type="checkbox" checked> Active customer</label>
+      <footer><button class="button secondary" type="button" data-close-dialog>Cancel</button><button class="button primary" type="submit">Save customer</button></footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

@@ -1,45 +1,54 @@
-# Step 02 patch manifest
+# Step 03 patch manifest
 
-Use this manifest only when applying the Step 02 changed-files bundle over a working Step 01 project.
+Apply this changed-files bundle over a working Step 02 project.
 
-## Add these files
+## Add
 
 ```text
-lib/http-error.js
-middleware/auth.js
-routes/auth.js
-scripts/check-step02.js
-test/auth.test.js
+lib/validation.js
+routes/items.js
+routes/parties.js
+public/api.js
+public/items.js
+public/parties.js
+scripts/check-step03.js
+test/masters.test.js
 ```
 
-## Replace these files
+## Replace
 
 ```text
-README.md
-db.js
-package.json
-package-lock.json
-server.js
+middleware/auth.js
 public/app.js
 public/index.html
 public/styles.css
+server.js
+package.json
+package-lock.json
+README.md
+PATCH_MANIFEST.md
 ```
 
-## Keep these files unchanged
+## Keep unchanged
 
 ```text
 .gitignore
 database/schema.sql
+db.js
+lib/http-error.js
 lib/password.js
+routes/auth.js
 scripts/check-step01.js
+scripts/check-step02.js
 test/step01.test.js
+test/auth.test.js
 ```
 
 ## Database
 
-No schema migration is required. Keep your existing `data/nandana.db` and make a backup before applying the patch.
+No migration is required. Back up and keep your existing `data/nandana.db`.
 
-## After copying
+## Verify
 
 ```bash
 npm install
@@ -48,4 +57,4 @@ npm test
 npm start
 ```
 
-Expected result: 16/16 Step 02 checks and 14/14 automated tests pass.
+Expected: 24/24 checks and 22/22 tests pass.
