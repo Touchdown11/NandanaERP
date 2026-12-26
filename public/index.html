@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b2d">
+  <title>NANDANA STORES ERP</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">NS</div>
+    <div>
+      <p class="eyebrow">NANDANA STORES</p>
+      <h1>ERP System</h1>
+    </div>
+    <span class="step-badge">STEP 01</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">FOUNDATION CHECK</p>
+      <h2>Project structure and database are ready.</h2>
+      <p>
+        This first screen confirms that Express can serve the browser application
+        and connect to the local SQLite database. Authentication is added in Step 02.
+      </p>
+    </section>
+
+    <section class="status-card" aria-labelledby="status-title">
+      <div class="status-heading">
+        <div>
+          <p class="eyebrow">LIVE SYSTEM STATUS</p>
+          <h2 id="status-title">Startup checks</h2>
+        </div>
+        <span id="status-pill" class="status-pill pending">Checking…</span>
+      </div>
+
+      <dl class="status-grid">
+        <div>
+          <dt>API service</dt>
+          <dd id="api-value">—</dd>
+        </div>
+        <div>
+          <dt>Database</dt>
+          <dd id="database-value">—</dd>
+        </div>
+        <div>
+          <dt>Schema</dt>
+          <dd id="schema-value">—</dd>
+        </div>
+        <div>
+          <dt>Local time</dt>
+          <dd id="time-value">—</dd>
+        </div>
+      </dl>
+
+      <p id="error-message" class="error-message" hidden></p>
+      <button id="retry-button" type="button">Run check again</button>
+    </section>
+
+    <section class="next-card">
+      <p class="eyebrow">NEXT DEVELOPMENT STEP</p>
+      <h2>Authentication and role-based access control</h2>
+      <p>
+        Step 02 will add login/logout, secure database sessions, permission
+        middleware and the four ERP roles.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Offline-first · Node.js · Express · SQLite · Asia/Colombo
+  </footer>
+</body>
+</html>
